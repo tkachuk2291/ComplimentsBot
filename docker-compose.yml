@@ -1,0 +1,38 @@
+services:
+  compliment-bot:
+    build: .
+    image: compliment-bot:latest
+    pull_policy: build
+    container_name: compliment-bot
+    restart: unless-stopped
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      ALLOWED_USERS: ${ALLOWED_USERS}
+      ADMIN_ID: ${ADMIN_ID}
+      ADMIN_SUMMARY_TIME: ${ADMIN_SUMMARY_TIME}
+      GEMINI_MODELS: ${GEMINI_MODELS}
+      RECIPIENT_NAME: ${RECIPIENT_NAME}
+      NICKNAMES: ${NICKNAMES}
+      SENDER_NAME: ${SENDER_NAME}
+      BIRTHDAY: ${BIRTHDAY}
+      OFFLINE_NOTICE: ${OFFLINE_NOTICE}
+      # старые имена переменных, читаются, если новые пустые
+      GIRL_NAME: ${GIRL_NAME}
+      GIRL_BIRTHDAY: ${GIRL_BIRTHDAY}
+      TIMEZONE: ${TIMEZONE}
+      TZ: ${TIMEZONE}
+      DEFAULT_TIMES: ${DEFAULT_TIMES}
+      CONTROL_TOKEN: ${CONTROL_TOKEN}
+    ports:
+      - 127.0.0.1:18081:8081
+    volumes:
+      - compliment-data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+volumes:
+  compliment-data:

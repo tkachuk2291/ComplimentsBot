@@ -1,0 +1,15 @@
+.env
+*.env
+.venv/
+venv/
+.idea/
+.vscode/
+data/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.DS_Store
+README.md
+docker-compose.yml
+graft/

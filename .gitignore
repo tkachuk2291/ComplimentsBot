@@ -1,0 +1,26 @@
+.env
+stack.env
+*.env
+!.env.example
+
+data/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.idea/
+.vscode/
+.DS_Store
+
+/graft/
+
+# личный профиль получателя, не коммитить (шаблон — persona_example.py)
+my_persona.py
+girl_profile.py
